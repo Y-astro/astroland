@@ -106,9 +106,8 @@ AbstractBackgroundWidget {
     }
 
     readonly property bool wuwaDialRotating: root.live
-        && !GlobalStates.screenLocked
         && (root.Window.window?.visible ?? true)
-        && (root.Window.window?.activeWorkspaceWithFullscreen == undefined)
+        && (GlobalStates.screenLocked || root.Window.window?.activeWorkspaceWithFullscreen == undefined)
 
     readonly property string wuwaWeatherTemp: {
         var t = Weather.data?.temp;
@@ -408,7 +407,7 @@ AbstractBackgroundWidget {
                 ResonanceRing {
                     anchors.fill: parent
                     visible: root.isWuWa
-                    live: root.wuwaDialRotating
+                    live: root.wuwaDialRotating && !GlobalStates.screenLocked
                     minutePillVisible: root.cfgMinuteStyle !== "hide"
                 }
 
