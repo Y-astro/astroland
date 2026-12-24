@@ -23,7 +23,7 @@ Item {
         }
     }
 
-    property bool isActive: root.device?.connected ?? false
+    property bool isActive: BluetoothStatus.isConnected(root.device)
 
     readonly property string deviceImageSource: {
         const _ = Config.options?.bluetoothDeviceImages;
@@ -296,7 +296,7 @@ Item {
 
                         // Battery
                         StyledText {
-                            visible: root.device?.connected && (root.device?.batteryAvailable ?? false)
+                            visible: isActive && (root.device?.batteryAvailable ?? false)
                             text: Math.round((root.device?.battery ?? 0) * 100) + "%"
                             font.pixelSize: Appearance.font.pixelSize.normal
                             font.bold: true
