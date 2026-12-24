@@ -241,8 +241,8 @@ Item {
                                     id: avatarRect
                                     width: 48; height: 48; radius: width / 2
                                     color: root.isWuWa ? ResonanceTheme.alpha(ResonanceTheme.colTealInkDark, 0.85) : Appearance.colors.colPrimaryContainer
-                                    border.width: root.isWuWa ? 1.5 : 0
-                                    border.color: root.isWuWa ? ResonanceTheme.borderAccent : "transparent"
+                                    border.width: root.isWuWa ? 1 : 0
+                                    border.color: root.isWuWa ? ResonanceTheme.borderSidebarCard : "transparent"
 
                                     Image {
                                         id: avatarImage
@@ -297,8 +297,8 @@ Item {
                                     margins: 6
                                 }
                                 color: root.isWuWa ? ResonanceTheme.bgGlassSidebarItem : "transparent"
-                                border.width: root.isWuWa ? 1 : 0
-                                border.color: root.isWuWa ? ResonanceTheme.borderSidebarItem : "transparent"
+                                border.width: 0
+                                border.color: "transparent"
                                 radius: Appearance.rounding.full
                                 padding: root.isWuWa ? 2 : 4
                                 spacing: root.isWuWa ? 2 : 5

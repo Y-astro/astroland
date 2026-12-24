@@ -356,7 +356,7 @@ Item {
                 // (ConfigSlider, ContentSubsection, etc.) follow the same pattern.
                 color: ResonanceTheme.enabled ? ResonanceTheme.colTealInkDark : Appearance.colors.colLayer4Base
                 border.width: ResonanceTheme.enabled ? 1 : 0
-                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
                 radius: Appearance.rounding.normal
                 width: Math.min(280, parent.width - 8)
                 height: deviceMenuColumn.implicitHeight + 16
@@ -928,8 +928,8 @@ Item {
                         colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colSecondaryContainerHover
                         colBackgroundActive: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : (Appearance.colors.colSecondaryContainerActive ?? Appearance.colors.colSecondaryContainerHover)
                         colText: ResonanceTheme.enabled ? ResonanceTheme.textPrimary : Appearance.colors.colOnSecondaryContainer
-                        borderWidth: ResonanceTheme.enabled ? 1 : 0
-                        borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                        borderWidth: 0
+                        borderColor: "transparent"
                         enabled: KdeConnectService.activeReachable
                         opacity: 0
                         scale: 0.8
@@ -972,8 +972,8 @@ Item {
                             anchors.fill: parent
                             radius: parent.buttonEffectiveRadius
                             color: parent.buttonColor
-                            border.width: ResonanceTheme.enabled ? 1 : 0
-                            border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                            border.width: 0
+                            border.color: "transparent"
                             Behavior on color {
                                 animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
                             }
@@ -990,8 +990,8 @@ Item {
                         colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colSecondaryContainerHover
                         colBackgroundActive: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : (Appearance.colors.colSecondaryContainerActive ?? Appearance.colors.colSecondaryContainerHover)
                         colText: ResonanceTheme.enabled ? ResonanceTheme.textPrimary : Appearance.colors.colOnSecondaryContainer
-                        borderWidth: ResonanceTheme.enabled ? 1 : 0
-                        borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                        borderWidth: 0
+                        borderColor: "transparent"
                         enabled: KdeConnectService.available
                                    && KdeConnectService.activeReachable
                                    && KdeConnectService.hasDevices

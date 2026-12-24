@@ -286,7 +286,7 @@ Item {
                     radius: root.bridgeH / 2
                     color: Qt.rgba(Appearance.colors.colLayer0.r, Appearance.colors.colLayer0.g, Appearance.colors.colLayer0.b, root.fillerOpacity * 0.5)
                     border.width: 1
-                    border.color: Qt.rgba(Appearance.colors.colLayer0Border.r, Appearance.colors.colLayer0Border.g, Appearance.colors.colLayer0Border.b, 0.3)
+                    border.color: Qt.rgba(Appearance.colors.colLayer0Border.r, Appearance.colors.colLayer0Border.g, Appearance.colors.colLayer0Border.b, 0.12)
 
                     Rectangle {
                         anchors.centerIn: parent
@@ -309,7 +309,7 @@ Item {
                     radius: root.bridgeH / 2
                     color: Qt.rgba(Appearance.colors.colLayer0.r, Appearance.colors.colLayer0.g, Appearance.colors.colLayer0.b, root.fillerOpacity * 0.5)
                     border.width: 1
-                    border.color: Qt.rgba(Appearance.colors.colLayer0Border.r, Appearance.colors.colLayer0Border.g, Appearance.colors.colLayer0Border.b, 0.3)
+                    border.color: Qt.rgba(Appearance.colors.colLayer0Border.r, Appearance.colors.colLayer0Border.g, Appearance.colors.colLayer0Border.b, 0.12)
 
                     Rectangle {
                         anchors.centerIn: parent
@@ -332,7 +332,7 @@ Item {
                     radius: root.bridgeH / 2
                     color: Qt.rgba(Appearance.colors.colLayer0.r, Appearance.colors.colLayer0.g, Appearance.colors.colLayer0.b, root.fillerOpacity * 0.5)
                     border.width: 1
-                    border.color: Qt.rgba(Appearance.colors.colLayer0Border.r, Appearance.colors.colLayer0Border.g, Appearance.colors.colLayer0Border.b, 0.3)
+                    border.color: Qt.rgba(Appearance.colors.colLayer0Border.r, Appearance.colors.colLayer0Border.g, Appearance.colors.colLayer0Border.b, 0.12)
 
                     Rectangle {
                         anchors.centerIn: parent

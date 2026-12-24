@@ -61,7 +61,7 @@ Singleton {
 
     readonly property color colSidebarBorder: !isWuWa
         ? "transparent"
-        : ColorUtils.applyAlpha(colAntiqueGold, 0.18 * intensity)
+        : ColorUtils.applyAlpha(colAntiqueGold, 0.08 * intensity)
 
     readonly property bool sidebarOpaque: !isWuWa
         ? (Appearance.colors.colLayer0.a >= 1)
@@ -96,10 +96,10 @@ Singleton {
         : ColorUtils.applyAlpha("#112522", 0.48)
 
     readonly property real cardBorderWidth: isWuWa ? 1 : 0
-    // Section borders: antique gold at 0.20 * intensity
+    // Section borders: quiet whisper edge matching sidebar cards
     readonly property color colCardBorder: !isWuWa
         ? Appearance.colors.colLayer0Border
-        : ColorUtils.applyAlpha(colAntiqueGold, 0.20 * intensity)
+        : ColorUtils.applyAlpha(colAntiqueGold, 0.09 * intensity)
 
     // =========================================================================
     // INTERNAL CONTROL ROWS & SUBSECTIONS (ContentSubsection)
@@ -114,11 +114,9 @@ Singleton {
         ? Appearance.colors.colLayer2Hover
         : ColorUtils.applyAlpha("#203a34", 0.48)
 
-    readonly property real rowBorderWidth: isWuWa ? 1 : 0
-    // Row borders: antique gold at 0.12 * intensity
-    readonly property color colRowBorder: !isWuWa
-        ? "transparent"
-        : ColorUtils.applyAlpha(colAntiqueGold, 0.12 * intensity)
+    readonly property real rowBorderWidth: 0
+    // Row borders removed: tonal fill separates options inside cards
+    readonly property color colRowBorder: "transparent"
 
     // =========================================================================
     // NAVIGATION ITEMS (SidebarNavButton)
@@ -145,9 +143,7 @@ Singleton {
         ? ColorUtils.applyAlpha(colAntiqueGold, 0.16 * intensity)
         : Appearance.colors.colLayer2Hover
 
-    readonly property color colNavBorder: isWuWa
-        ? ColorUtils.applyAlpha(colAntiqueGold, 0.10 * intensity)
-        : "transparent"
+    readonly property color colNavBorder: "transparent"
 
     // =========================================================================
     // HEADER CONTROLS (UserHeader, SearchBar)
@@ -186,7 +182,7 @@ Singleton {
         : (Appearance?.colors.colSurfaceContainerHighest ?? "#45464F")
 
     readonly property color colTrackBorder: isWuWa
-        ? ColorUtils.applyAlpha(colAntiqueGold, 0.20 * intensity)
+        ? ColorUtils.applyAlpha(colAntiqueGold, 0.09 * intensity)
         : "transparent"
 
     // Switch Thumb
@@ -221,7 +217,7 @@ Singleton {
         : Appearance.colors.colSecondaryContainerActive
 
     readonly property color colControlBorder: isWuWa
-        ? ColorUtils.applyAlpha(colAntiqueGold, 0.18 * intensity)
+        ? ColorUtils.applyAlpha(colAntiqueGold, 0.07 * intensity)
         : "transparent"
 
     // Selection Group / Option Buttons (Toggled = Gold, Untoggled = Deep Teal)
@@ -243,7 +239,7 @@ Singleton {
         : Appearance.m3colors.m3surfaceContainerHigh
 
     readonly property color colPopupBorder: isWuWa
-        ? ColorUtils.applyAlpha(colAntiqueGold, 0.28 * intensity)
+        ? ColorUtils.applyAlpha(colAntiqueGold, 0.18 * intensity)
         : "transparent"
 
     // Control Icon Container / Badge

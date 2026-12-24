@@ -221,9 +221,9 @@ Item {
         colRipple: ResonanceTheme.enabled
             ? (btn.feedbackFlash ? ResonanceTheme.accentGold : ResonanceTheme.bgGlassPopupCardActive)
             : (btn.feedbackFlash ? Appearance.colors.colPrimaryActive : Appearance.colors.colSecondaryContainerActive)
-        borderWidth: ResonanceTheme.enabled ? 1 : 0
+        borderWidth: (ResonanceTheme.enabled && (btn.feedbackFlash || btn.hovered)) ? 1 : 0
         borderColor: ResonanceTheme.enabled
-            ? (btn.feedbackFlash ? ResonanceTheme.borderAccent : (btn.hovered ? ResonanceTheme.borderSubtle : ResonanceTheme.borderHairline))
+            ? (btn.feedbackFlash ? ResonanceTheme.borderAccent : (btn.hovered ? ResonanceTheme.borderSidebarItem : "transparent"))
             : (Appearance.colors.colOutline ?? "transparent")
 
         opacity: enabled ? 1.0 : (ResonanceTheme.enabled ? 0.35 : 0.4)

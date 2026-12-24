@@ -88,8 +88,8 @@ Singleton {
     readonly property color bgGlassSidebarItem: ColorUtils.applyAlpha("#142826", 0.42 * root.intensity)
     readonly property color bgGlassSidebarItemHover: ColorUtils.applyAlpha(colAntiqueGold, 0.14 * root.intensity)
     readonly property color bgGlassSidebarItemActive: ColorUtils.applyAlpha(colAntiqueGold, 0.24 * root.intensity)
-    readonly property color borderSidebarCard: ColorUtils.applyAlpha(colAntiqueGold, 0.22 * root.intensity)
-    readonly property color borderSidebarItem: ColorUtils.applyAlpha(colMistySage, 0.16 * root.intensity)
+    readonly property color borderSidebarCard: ColorUtils.applyAlpha(colAntiqueGold, 0.09 * root.intensity)
+    readonly property color borderSidebarItem: ColorUtils.applyAlpha(colMistySage, 0.07 * root.intensity)
 
     // Popups & Flyout Panels
     readonly property color bgGlassPopup: ColorUtils.applyAlpha(colTealInk, Math.min(0.80, 0.62 + 0.08 * root.intensity))

@@ -69,9 +69,9 @@ GroupButton {
         ? (ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItemActive : Appearance.colors.colLayer2Active)
         : (ResonanceTheme.enabled ? ResonanceTheme.accentGold : Appearance.colors.colPrimaryActive)
 
-    borderWidth: ResonanceTheme.enabled ? 1 : 0
+    borderWidth: (ResonanceTheme.enabled && toggled && !(altAction && expandedSize)) ? 1 : 0
     borderColor: ResonanceTheme.enabled
-        ? (toggled && !(altAction && expandedSize) ? ResonanceTheme.borderAccent : ResonanceTheme.borderSidebarItem)
+        ? (toggled && !(altAction && expandedSize) ? ResonanceTheme.borderAccent : "transparent")
         : Appearance.colors.colSecondary
 
     buttonRadius: toggled ? Appearance.rounding.large : height / 2
@@ -137,10 +137,8 @@ GroupButton {
                     const transparentizeAmount = (root.altAction && root.expandedSize) ? 0 : 1
                     return ColorUtils.transparentize(baseColor, transparentizeAmount)
                 }
-                border.width: (ResonanceTheme.enabled && root.altAction && root.expandedSize) ? 1 : 0
-                border.color: ResonanceTheme.enabled
-                    ? (root.toggled ? ResonanceTheme.borderAccent : ResonanceTheme.borderSidebarItem)
-                    : "transparent"
+                border.width: 0
+                border.color: "transparent"
                 Behavior on radius { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
                 Behavior on color { animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this) }
 

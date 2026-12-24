@@ -20,7 +20,7 @@ Rectangle {
                 : (low ? BarPopupTheme.colCardBackgroundLow : BarPopupTheme.colCardBackground)))
 
     border.width: (active || hovered) ? 1 : BarPopupTheme.cardBorderWidth
-    border.color: (active || hovered) ? BarPopupTheme.colAccent : BarPopupTheme.colCardBorder
+    border.color: active ? BarPopupTheme.colAccent : (hovered ? ResonanceTheme.borderSidebarCard : BarPopupTheme.colCardBorder)
 
     Behavior on color {
         animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)

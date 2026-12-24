@@ -50,11 +50,11 @@ Singleton {
         : (Config.options.appearance.transparency.popups ? 0 : 1)
 
     readonly property color colBorder: isWuWa
-        ? ResonanceTheme.borderHairline
+        ? ColorUtils.applyAlpha(ResonanceTheme.colAntiqueGold, 0.22 * ResonanceTheme.intensity)
         : (Config.options.appearance.transparency.popups ? "transparent" : Appearance.colors.colLayer0Border)
 
-    readonly property real cardBorderWidth: isWuWa ? 1 : 0
-    readonly property color colCardBorder: isWuWa ? ResonanceTheme.borderSubtle : "transparent"
+    readonly property real cardBorderWidth: 0
+    readonly property color colCardBorder: "transparent"
 
     // =========================================================================
     // CORNER RADII
@@ -78,7 +78,7 @@ Singleton {
     // METERS, SLIDERS & SEMANTIC STATES
     // =========================================================================
     readonly property color colTrack: isWuWa ? ResonanceTheme.trackMuted : (Appearance.m3colors.m3secondaryContainer ?? Appearance.colors.colSurfaceContainerHigh)
-    readonly property color colTrackBorder: isWuWa ? ResonanceTheme.trackBorder : "transparent"
+    readonly property color colTrackBorder: isWuWa ? ResonanceTheme.borderSidebarItem : "transparent"
     readonly property color colWarning: isWuWa ? ResonanceTheme.warningOrange : (Appearance.colors.colTertiary || Appearance.m3colors.m3tertiary)
     readonly property color colError: isWuWa ? ResonanceTheme.warningOrange : Appearance.colors.colError
     readonly property color colIconContainer: isWuWa ? colCardBackgroundActive : Appearance.colors.colPrimaryContainer

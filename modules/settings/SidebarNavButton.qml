@@ -80,8 +80,8 @@ Item {
         color: isActive
             ? (mouseArea.pressed ? (SettingsTheme.isWuWa ? SettingsTheme.colNavActiveHover : Appearance.colors.colPrimaryActive) : mouseArea.containsMouse ? (SettingsTheme.isWuWa ? SettingsTheme.colNavActiveHover : Appearance.colors.colPrimaryHover) : (SettingsTheme.isWuWa ? SettingsTheme.colNavActive : Appearance.colors.colPrimary))
             : (mouseArea.pressed ? (SettingsTheme.isWuWa ? SettingsTheme.colNavHover : Appearance.colors.colLayer2Active) : mouseArea.containsMouse ? (SettingsTheme.isWuWa ? SettingsTheme.colNavHover : Appearance.colors.colLayer2Hover) : (SettingsTheme.isWuWa ? SettingsTheme.colNavInactive : Appearance.colors.colLayer2))
-        border.width: SettingsTheme.isWuWa ? 1 : 0
-        border.color: SettingsTheme.isWuWa ? (isActive ? SettingsTheme.colBorderFocused : (mouseArea.containsMouse ? SettingsTheme.colBorderFocused : SettingsTheme.colNavBorder)) : "transparent"
+        border.width: (SettingsTheme.isWuWa && mouseArea.containsMouse && !isActive) ? 1 : 0
+        border.color: (SettingsTheme.isWuWa && mouseArea.containsMouse && !isActive) ? SettingsTheme.colCardBorder : "transparent"
 
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(btnBg)

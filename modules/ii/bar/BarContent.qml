@@ -126,7 +126,7 @@ Item {
             : "transparent"
         radius: Config.options.bar.cornerStyle === 1 ? Appearance.rounding.windowRounding : 0
         border.width: (!centerOnly && Config.options.bar.cornerStyle === 1) ? 1 : 0
-        border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : (Config.options.bar.cornerStyle === 1 && !Config.options.bar.showBackground ? "transparent" : Appearance.colors.colLayer0Border)
+        border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : (Config.options.bar.cornerStyle === 1 && !Config.options.bar.showBackground ? "transparent" : Appearance.colors.colLayer0Border)
     }
 
     // center-only
@@ -186,7 +186,7 @@ Item {
                 : Appearance.colors.colLayer0)
         radius: Config.options.bar.cornerStyle === 1 || root.isMaterial ? Appearance.rounding.windowRounding : 0
         border.width: ResonanceTheme.enabled ? 1 : (Config.options.bar.cornerStyle === 1 ? 1 : 0)
-        border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : Appearance.colors.colLayer0Border
+        border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : Appearance.colors.colLayer0Border
 
         bottomLeftRadius:  Config.options.bar.cornerStyle === 0 && !Config.options.bar.bottom ? Appearance.rounding.screenRounding : radius
         bottomRightRadius: Config.options.bar.cornerStyle === 0 && !Config.options.bar.bottom ? Appearance.rounding.screenRounding : radius
@@ -257,7 +257,7 @@ Item {
                 radius: Appearance.rounding.full
                 color: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPill : Appearance.colors.colLayer0
                 border.width: ResonanceTheme.enabled ? 1 : 0
-                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
 
                 RowLayout {
                     id: leftMaterialRow
@@ -355,7 +355,7 @@ Item {
                 radius: Appearance.rounding.full
                 color: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPill : Appearance.colors.colLayer0
                 border.width: ResonanceTheme.enabled ? 1 : 0
-                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
 
                 RowLayout {
                     id: centerMaterialRow
@@ -456,7 +456,7 @@ Item {
                 radius: Appearance.rounding.full
                 color: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPill : Appearance.colors.colLayer0
                 border.width: ResonanceTheme.enabled ? 1 : 0
-                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
 
                 RowLayout {
                     id: rightMaterialRow

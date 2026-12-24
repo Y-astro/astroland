@@ -21,9 +21,9 @@ RippleButton {
     colRipple: (urgency == NotificationUrgency.Critical)
         ? (ResonanceTheme.enabled ? ResonanceTheme.alpha(ResonanceTheme.warningOrange, 0.60) : Appearance.colors.colSecondaryContainerActive)
         : (ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItemActive : Appearance.colors.colLayer4Active)
-    borderWidth: ResonanceTheme.enabled ? 1 : 0
+    borderWidth: (ResonanceTheme.enabled && urgency == NotificationUrgency.Critical) ? 1 : 0
     borderColor: ResonanceTheme.enabled
-        ? ((urgency == NotificationUrgency.Critical) ? ResonanceTheme.warningOrange : ResonanceTheme.borderSidebarItem)
+        ? ((urgency == NotificationUrgency.Critical) ? ResonanceTheme.warningOrange : "transparent")
         : Appearance.colors.colOutline
 
     contentItem: StyledText {

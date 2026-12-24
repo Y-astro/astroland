@@ -19,8 +19,8 @@ RippleButton { // Expand button
     colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItem : ColorUtils.mix(Appearance?.colors.colLayer2, Appearance?.colors.colLayer2Hover, 0.5)
     colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItemHover : (Appearance?.colors.colLayer2Hover ?? "#E5DFED")
     colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItemActive : (Appearance?.colors.colLayer2Active ?? "#D6CEE2")
-    borderWidth: ResonanceTheme.enabled ? 1 : 0
-    borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarItem : "transparent"
+    borderWidth: 0
+    borderColor: "transparent"
 
     contentItem: Item {
         anchors.centerIn: parent

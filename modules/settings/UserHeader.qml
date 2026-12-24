@@ -26,8 +26,8 @@ Rectangle {
     color: isActive
         ? (userHeaderMouse.pressed ? (SettingsTheme.isWuWa ? SettingsTheme.colNavHover : Appearance.colors.colPrimaryActive) : userHeaderMouse.containsMouse ? (SettingsTheme.isWuWa ? SettingsTheme.colNavHover : Appearance.colors.colPrimaryHover) : (SettingsTheme.isWuWa ? SettingsTheme.colAccent : Appearance.colors.colPrimary))
         : (userHeaderMouse.pressed ? (SettingsTheme.isWuWa ? SettingsTheme.colNavHover : Appearance.colors.colLayer2Active) : userHeaderMouse.containsMouse ? (SettingsTheme.isWuWa ? SettingsTheme.colNavHover : Appearance.colors.colLayer2Hover) : (SettingsTheme.isWuWa ? SettingsTheme.colItemBg : Appearance.colors.colLayer2))
-    border.width: SettingsTheme.isWuWa ? 1 : 0
-    border.color: SettingsTheme.isWuWa ? (userHeaderMouse.containsMouse ? SettingsTheme.colBorderFocused : SettingsTheme.colCardBorder) : "transparent"
+    border.width: (SettingsTheme.isWuWa && userHeaderMouse.containsMouse) ? 1 : 0
+    border.color: (SettingsTheme.isWuWa && userHeaderMouse.containsMouse) ? SettingsTheme.colCardBorder : "transparent"
 
     Behavior on color {
         animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)

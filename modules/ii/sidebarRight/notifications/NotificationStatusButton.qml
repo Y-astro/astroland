@@ -20,8 +20,8 @@ GroupButton {
     colBackgroundToggled: ResonanceTheme.enabled ? ResonanceTheme.accentGold : Appearance.colors.colPrimary
     colBackgroundToggledHover: ResonanceTheme.enabled ? ResonanceTheme.accentGold : Appearance.colors.colPrimaryHover
     colBackgroundToggledActive: ResonanceTheme.enabled ? ResonanceTheme.accentGold : Appearance.colors.colPrimaryActive
-    borderWidth: ResonanceTheme.enabled ? 1 : 0
-    borderColor: ResonanceTheme.enabled ? (toggled ? ResonanceTheme.borderAccent : ResonanceTheme.borderSidebarItem) : Appearance.colors.colSecondary
+    borderWidth: (ResonanceTheme.enabled && toggled) ? 1 : 0
+    borderColor: ResonanceTheme.enabled ? (toggled ? ResonanceTheme.borderAccent : "transparent") : Appearance.colors.colSecondary
     property color colText: ResonanceTheme.enabled
         ? (toggled ? ResonanceTheme.colTealInkDark : (button.isHovered ? ResonanceTheme.textPrimary : ResonanceTheme.textSecondary))
         : (toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1)

@@ -25,7 +25,7 @@ RippleButton {
     colBackgroundToggledActive: ResonanceTheme.enabled ? ResonanceTheme.accentGold : Appearance.colors.colPrimaryActive
 
     borderWidth: ResonanceTheme.enabled ? ((isToday == 1) ? 1 : (button.hovered ? 1 : 0)) : 0
-    borderColor: ResonanceTheme.enabled ? ((isToday == 1) ? ResonanceTheme.borderAccent : ResonanceTheme.alpha(ResonanceTheme.colAntiqueGold, 0.35)) : "transparent"
+    borderColor: ResonanceTheme.enabled ? ((isToday == 1) ? ResonanceTheme.borderAccent : ResonanceTheme.borderSidebarItem) : "transparent"
     
     contentItem: StyledText {
         anchors.fill: parent

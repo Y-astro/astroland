@@ -21,8 +21,8 @@ RippleButton {
     colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItem : Appearance.colors.colLayer2
     colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItemHover : Appearance.colors.colLayer2Hover
     colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSidebarItemActive : Appearance.colors.colLayer2Active
-    borderWidth: ResonanceTheme.enabled ? 1 : 0
-    borderColor: ResonanceTheme.enabled ? (button.hovered ? ResonanceTheme.borderAccent : ResonanceTheme.borderSidebarItem) : (Appearance.colors.colOutline ?? "transparent")
+    borderWidth: (ResonanceTheme.enabled && button.hovered) ? 1 : 0
+    borderColor: ResonanceTheme.enabled ? (button.hovered ? ResonanceTheme.borderSidebarItem : "transparent") : (Appearance.colors.colOutline ?? "transparent")
 
     contentItem: StyledText {
         text: buttonText

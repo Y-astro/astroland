@@ -105,8 +105,8 @@ Item {
             colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCard : Appearance.colors.colLayer3
             colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer3Hover
             colBackgroundActive: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : (Appearance.colors.colLayer3Active ?? Appearance.colors.colLayer3Hover)
-            borderWidth: ResonanceTheme.enabled ? 1 : 0
-            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+            borderWidth: 0
+            borderColor: "transparent"
 
             transform: Translate {
                 id: deviceChipTransform
@@ -170,8 +170,8 @@ Item {
             Layout.preferredWidth: batRow.implicitWidth + 28
             radius: Appearance.rounding.full
             color: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCard : Appearance.colors.colLayer3
-            border.width: ResonanceTheme.enabled ? 1 : 0
-            border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+            border.width: 0
+            border.color: "transparent"
             opacity: root._battery >= 0 ? 1.0 : 0.4
             scale: 1.0
             Behavior on scale {
@@ -220,8 +220,8 @@ Item {
             colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCard : Appearance.colors.colLayer3
             colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer3Hover
             colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : Appearance.colors.colLayer3Active
-            borderWidth: ResonanceTheme.enabled ? 1 : 0
-            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+            borderWidth: 0
+            borderColor: "transparent"
 
             contentItem: MaterialSymbol {
                 anchors.centerIn: parent

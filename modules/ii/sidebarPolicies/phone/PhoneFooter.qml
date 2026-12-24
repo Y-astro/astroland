@@ -35,7 +35,7 @@ Rectangle {
     radius: Appearance.rounding.normal
     color: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCard : Appearance.colors.colLayer3
     border.width: ResonanceTheme.enabled ? 1 : 0
-    border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+    border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
     clip: true
 
     // Grows with the selected panel (a running session adds its facts and
@@ -183,8 +183,8 @@ Rectangle {
             colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSubtle : Appearance.colors.colLayer2
             colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer2Hover
             colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : Appearance.colors.colLayer2Active
-            borderWidth: ResonanceTheme.enabled ? 1 : 0
-            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+            borderWidth: 0
+            borderColor: "transparent"
             tooltipText: Translation.tr("Expand")
             onClicked: root.setCollapsed(false)
             contentItem: MaterialSymbol {
@@ -240,8 +240,8 @@ Rectangle {
                 colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSubtle : Appearance.colors.colLayer2
                 colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer2Hover
                 colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : Appearance.colors.colLayer2Active
-                borderWidth: ResonanceTheme.enabled ? 1 : 0
-                borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                borderWidth: 0
+                borderColor: "transparent"
                 tooltipText: Translation.tr("Collapse")
                 onClicked: root.setCollapsed(true)
                 contentItem: MaterialSymbol {
@@ -563,9 +563,9 @@ Rectangle {
         colRipple: ResonanceTheme.enabled
             ? (pill.active ? ResonanceTheme.borderAccent : ResonanceTheme.bgGlassPopupCardActive)
             : (pill.active ? Appearance.colors.colPrimaryContainerActive : Appearance.colors.colLayer2Active)
-        borderWidth: ResonanceTheme.enabled ? 1 : 0
+        borderWidth: (ResonanceTheme.enabled && pill.active) ? 1 : 0
         borderColor: ResonanceTheme.enabled
-            ? (pill.active ? ResonanceTheme.borderAccent : ResonanceTheme.borderHairline)
+            ? (pill.active ? ResonanceTheme.borderAccent : "transparent")
             : "transparent"
         opacity: pill.dimmed ? 0.55 : 1
 
@@ -726,8 +726,8 @@ Rectangle {
                     colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassSubtle : "transparent"
                     colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer3Hover
                     colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : Appearance.colors.colLayer3Active
-                    borderWidth: ResonanceTheme.enabled ? 1 : 0
-                    borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                    borderWidth: 0
+                    borderColor: "transparent"
                     onClicked: root.requestOpenSubPage(Qt.resolvedUrl(panel.settingsPage))
                     contentItem: MaterialSymbol {
                         anchors.centerIn: parent
@@ -749,8 +749,8 @@ Rectangle {
                 implicitHeight: detailRow.implicitHeight + 14
                 radius: Appearance.rounding.small
                 color: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCard : ColorUtils.applyAlpha(Appearance.colors.colOnLayer3, 0.06)
-                border.width: ResonanceTheme.enabled ? 1 : 0
-                border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+                border.width: 0
+                border.color: "transparent"
                 RowLayout {
                     id: detailRow
                     anchors.fill: parent
@@ -922,8 +922,8 @@ Rectangle {
                         colBackground: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCard : ColorUtils.applyAlpha(Appearance.colors.colOnLayer3, 0.08)
                         colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : ColorUtils.applyAlpha(Appearance.colors.colOnLayer3, 0.16)
                         colRipple: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : ColorUtils.applyAlpha(Appearance.colors.colOnLayer3, 0.24)
-                        borderWidth: ResonanceTheme.enabled ? 1 : 0
-                        borderColor: ResonanceTheme.enabled ? (actionButton.hovered ? ResonanceTheme.borderSubtle : ResonanceTheme.borderHairline) : "transparent"
+                        borderWidth: (ResonanceTheme.enabled && actionButton.hovered) ? 1 : 0
+                        borderColor: ResonanceTheme.enabled ? (actionButton.hovered ? ResonanceTheme.borderSidebarItem : "transparent") : "transparent"
                         onClicked: actionButton.modelData.run()
                         contentItem: MaterialSymbol {
                             anchors.centerIn: parent

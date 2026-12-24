@@ -65,7 +65,7 @@ Item {
         border.width: ResonanceTheme.enabled
             ? (root.paintBackground ? 1 : 0)
             : (root.paintBackground && root.isSegmented && !root.isMaterial ? 1 : 0)
-        border.color: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : Appearance.colors.colLayer0Border
+        border.color: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : Appearance.colors.colLayer0Border
 
         topLeftRadius: (root.isMaterial && root.paintMaterialPill) ? root.fullRadius : (Config.options?.bar.borderless === "separated" ? root.fullRadius : root.startRadius)
         bottomLeftRadius: (root.isMaterial && root.paintMaterialPill) ? root.fullRadius : (Config.options?.bar.borderless === "separated" ? root.fullRadius : root.vertical ? root.endRadius : root.startRadius)

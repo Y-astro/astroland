@@ -34,7 +34,7 @@ Item {
             colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer3Hover
             colBackgroundActive: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : (Appearance.colors.colLayer3Active ?? Appearance.colors.colLayer3Hover)
             borderWidth: ResonanceTheme.enabled ? 1 : 0
-            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
 
             contentItem: RowLayout {
                 anchors.fill: parent
@@ -110,7 +110,7 @@ Item {
             colBackgroundHover: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardHover : Appearance.colors.colLayer3Hover
             colBackgroundActive: ResonanceTheme.enabled ? ResonanceTheme.bgGlassPopupCardActive : (Appearance.colors.colLayer3Active ?? Appearance.colors.colLayer3Hover)
             borderWidth: ResonanceTheme.enabled ? 1 : 0
-            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderHairline : "transparent"
+            borderColor: ResonanceTheme.enabled ? ResonanceTheme.borderSidebarCard : "transparent"
 
             contentItem: RowLayout {
                 anchors.fill: parent
