@@ -17,11 +17,20 @@ Item {
     signal durationEdited(int seconds)
 
     onDurationSecondsChanged: if (!dragging) editSeconds = durationSeconds
-    readonly property int displaySeconds: running || finished ? secondsLeft : editSeconds
+    readonly property bool showingCountdown: running || (!dragging && secondsLeft !== durationSeconds)
+    readonly property int displaySeconds: showingCountdown ? secondsLeft : editSeconds
+    property real handSeconds: secondsLeft
+    // Reopening the dial can deliver a jump from the preset to the current time.
+    readonly property real dialSeconds: running ? Math.min(handSeconds, secondsLeft + 1) : secondsLeft
     readonly property real centerX: width / 2
     readonly property real centerY: height / 2
     readonly property real outerRadius: Math.min(width, height) / 2 - 16
-    readonly property real ringGap: outerRadius * 34 / 118
+    readonly property real ringGap: outerRadius * 31 / 118
+
+    Behavior on handSeconds {
+        enabled: root.running && !Appearance.reducedMotion
+        NumberAnimation { duration: 800 }
+    }
 
     function unitValue(unit) {
         if (unit === 0) return Math.floor(displaySeconds / 3600);
@@ -50,8 +59,11 @@ Item {
             anchors.fill: parent
             readonly property real numberRadius: root.outerRadius - index * root.ringGap
             readonly property int steps: index === 0 ? 24 : 60
+            readonly property int secondsPerStep: index === 0 ? 3600 : index === 1 ? 60 : 1
             readonly property int value: root.unitValue(index)
-            readonly property real angle: value / steps * 2 * Math.PI - Math.PI / 2
+            // Use the full turn count while counting down so crossing zero stays continuous.
+            readonly property real angle: (root.showingCountdown ? root.dialSeconds / secondsPerStep : value)
+                / steps * 2 * Math.PI - Math.PI / 2
             readonly property string unit: index === 0 ? "h" : index === 1 ? "m" : "s"
 
             Rectangle {
@@ -76,50 +88,49 @@ Item {
                     width: 22
                     height: 22
 
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width / 2
-                        color: root.running && ring.value === tick.value
-                            ? Appearance.colors.colPrimary : "transparent"
-                    }
                     StyledText {
                         anchors.centerIn: parent
-                        visible: root.running || root.finished || ring.value !== tick.value
+                        opacity: {
+                            if (root.finished)
+                                return 1;
+                            const distance = 2 * ring.numberRadius * Math.abs(Math.sin((tick.angle - ring.angle) / 2));
+                            return Math.max(0, Math.min(1, (distance - marker.radius) / (tick.width / 2)));
+                        }
                         text: tick.value
                         font.pixelSize: 10
                         font.weight: 700
-                        color: root.running && ring.value === tick.value
-                            ? Appearance.colors.colOnPrimary : Appearance.colors.colSubtext
+                        color: Appearance.colors.colSubtext
                     }
                 }
             }
 
-            // Each hand ends on its own ring; the small unit suffix identifies it.
+            // Each hand ends on its own ring; the small unit suffix identifies it when editing.
             Rectangle {
-                visible: !root.running && !root.finished
+                visible: !root.finished
                 x: root.centerX
                 y: root.centerY - height / 2
                 width: ring.numberRadius
-                height: 1.5
+                height: 2
                 radius: height / 2
                 antialiasing: true
                 color: Appearance.colors.colPrimary
-                opacity: ring.index === 1 ? 0.9 : 0.55
-                transform: Rotation { origin.x: 0; origin.y: 0.75; angle: ring.angle * 180 / Math.PI }
+                opacity: ring.index === 0 ? 0.65 : 0.9
+                transform: Rotation { origin.x: 0; origin.y: 1; angle: ring.angle * 180 / Math.PI }
             }
 
             Rectangle {
-                visible: !root.running && !root.finished
+                id: marker
+                visible: !root.finished
                 x: root.centerX + ring.numberRadius * Math.cos(ring.angle) - width / 2
                 y: root.centerY + ring.numberRadius * Math.sin(ring.angle) - height / 2
-                width: 26
-                height: 26
+                width: root.showingCountdown ? 22 : 26
+                height: width
                 radius: width / 2
                 color: Appearance.colors.colPrimary
                 StyledText {
                     anchors.centerIn: parent
-                    text: ring.value + ring.unit
-                    font.pixelSize: 9
+                    text: root.showingCountdown ? String(ring.value) : ring.value + ring.unit
+                    font.pixelSize: root.showingCountdown ? 11 : 9
                     font.weight: 700
                     color: Appearance.colors.colOnPrimary
                 }
@@ -129,25 +140,34 @@ Item {
 
     Rectangle {
         anchors.centerIn: parent
-        visible: !root.running && !root.finished
+        visible: !root.showingCountdown
         width: 8
         height: 8
         radius: 4
         color: Appearance.colors.colPrimary
     }
 
-    StyledText {
+    Rectangle {
         anchors.centerIn: parent
-        visible: root.running || root.finished
-        text: {
-            const total = Math.max(0, root.secondsLeft);
-            return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60]
-                .map(value => value.toString().padStart(2, "0")).join(":");
+        visible: root.showingCountdown
+        width: countdownLabel.implicitWidth + 6
+        height: countdownLabel.implicitHeight
+        radius: 4
+        color: Appearance.colors.colLayer1Base
+
+        StyledText {
+            id: countdownLabel
+            anchors.centerIn: parent
+            text: {
+                const total = Math.max(0, root.secondsLeft);
+                return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60]
+                    .map(value => value.toString().padStart(2, "0")).join(":");
+            }
+            font.pixelSize: 16
+            font.weight: 700
+            font.features: { "tnum": 1 }
+            color: Appearance.colors.colOnLayer1
         }
-        font.pixelSize: 18
-        font.weight: 700
-        font.features: { "tnum": 1 }
-        color: Appearance.colors.colOnLayer1
     }
 
     MouseArea {

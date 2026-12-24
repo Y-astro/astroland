@@ -51,7 +51,8 @@ with tempfile.TemporaryDirectory(prefix="ii-tabs-smoke-") as directory:
     put("TabBuilds.js", ".pragma library\nvar counts = ({});\nfunction record(name) { counts[name] = (counts[name] || 0) + 1; }\nfunction reset() { counts = ({}); }\n")
     for page in ["CheatsheetTimetable.qml", "CheatsheetKeybinds.qml", "CheatsheetPeriodicTable.qml",
                  "CheatsheetAminoAcids.qml", "commands/CheatsheetCommands.qml", "CheatsheetWorkspaces.qml",
-                 "CheatsheetEmail.qml", "CheatsheetTypingTest.qml", "CheatsheetDevTools.qml"]:
+                 "CheatsheetEmail.qml", "CheatsheetTypingTest.qml", "CheatsheetDevTools.qml",
+                 "CheatsheetCalculator.qml"]:
         put(page, 'import QtQuick\nimport "' + ('../' if '/' in page else '') + 'TabBuilds.js" as TabBuilds\nItem { property Item keyNavTarget: null; property string pageName: ' + json.dumps(page) + '; implicitWidth: 800; implicitHeight: 500; Component.onCompleted: TabBuilds.record(pageName) }')
     put("tst_tabs.qml", '''import QtQuick
 import QtQuick.Controls
@@ -68,7 +69,8 @@ Item {
  property var tabButtonList: [
   {id:"timetable",icon:"calendar_month"}, {id:"keybinds",icon:"keyboard"},
   {id:"commands",icon:"terminal"}, {id:"workspaces",icon:"dashboard"},
-  {id:"email",icon:"mail"}, {id:"typingTest",icon:"speed"}]
+  {id:"email",icon:"mail"}, {id:"typingTest",icon:"speed"},
+  {id:"calculator",icon:"calculate"}]
  function indexOfTab(id) {return tabButtonList.findIndex(t=>t.id===id);}
  QtObject {id: GlobalStates; property bool cheatsheetOpen: true}
  QtObject {id: Persistent; property QtObject states: QtObject {
@@ -107,7 +109,7 @@ Item {
    }
   }
   function test_last_tab_is_the_only_hidden_cache_data() {
-   return [0,1,2,3,4,5].map(i=>({tag:String(i),saved:i}));
+   return root.tabButtonList.map((tab,i)=>({tag:tab.id,saved:i}));
   }
   function test_last_tab_is_the_only_hidden_cache(data) {
    root.activeState=false; root.cachePrepared=true;
@@ -122,6 +124,8 @@ Item {
    compare(Object.keys(TabBuilds.counts).length,1,"Prewarm must not construct any other tab, even transiently");
    const tab=sheet.view.currentItem;
    const cached=tab.item;
+   if (root.tabButtonList[data.saved].id === "calculator")
+    compare(cached.pageName,"CheatsheetCalculator.qml");
    verify(!tab.visible); verify(!tab.enabled);
    for(let i=0;i<5;i++) {
     root.activeState=true;

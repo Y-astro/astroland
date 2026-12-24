@@ -59,6 +59,7 @@ Singleton {
         onTriggered: {
             if (WM.compositor !== "hyprland") return;
             if (root._pendingClients) {
+                titleRefreshTimer.stop();
                 getClients.running = false;
                 getClients.running = true;
                 root._pendingClients = false;
@@ -80,6 +81,16 @@ Singleton {
                 getActiveWorkspace.running = true;
                 root._pendingWorkspaces = false;
             }
+        }
+    }
+
+    // Keep title bursts from delaying scratchpad and workspace updates.
+    Timer {
+        id: titleRefreshTimer
+        interval: 200
+        onTriggered: {
+            root._pendingClients = true;
+            eventDebounceTimer.start();
         }
     }
 
@@ -139,7 +150,9 @@ Singleton {
             const name = event.name;
             if (["openlayer", "closelayer", "screencast", "submap", "activelayout"].includes(name)) return;
 
-            if (name.startsWith("workspace") || name.startsWith("createworkspace") || name.startsWith("destroyworkspace") || name.startsWith("moveworkspace") || name === "renameworkspace") {
+            if (name === "windowtitle" || name === "windowtitlev2") {
+                titleRefreshTimer.start();
+            } else if (name.startsWith("workspace") || name.startsWith("createworkspace") || name.startsWith("destroyworkspace") || name.startsWith("moveworkspace") || name === "renameworkspace") {
                 root.queueUpdate(false, true, false, false);
             } else if (name.startsWith("activespecial")) {
                 root.queueUpdate(false, true, true, false);

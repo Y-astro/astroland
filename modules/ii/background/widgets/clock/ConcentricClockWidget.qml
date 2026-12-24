@@ -149,11 +149,6 @@ AbstractBackgroundWidget {
 
     property int clockSecond: localSystemClock.seconds
 
-    StyledDropShadow {
-        target: clockBgCircle
-        visible: Config.options.background.widgets.enableShadows ?? true
-    }
-
     Column {
         anchors.centerIn: parent
         spacing: 10
@@ -163,6 +158,11 @@ AbstractBackgroundWidget {
             id: clockContainer
             width: root.implicitWidth
             height: root.implicitHeight
+
+            StyledDropShadow {
+                target: clockBgCircle
+                visible: Config.options.background.widgets.enableShadows ?? true
+            }
 
             // Background Circle (Card / Black) with CLIP: TRUE containing all dial elements
             Rectangle {

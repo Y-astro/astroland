@@ -89,6 +89,11 @@ Scope {
                 "name": Translation.tr("Dev tools")
             });
         }
+        list.push({
+            "id": "calculator",
+            "icon": "calculate",
+            "name": Translation.tr("Calculator")
+        });
         return list;
     }
 
@@ -847,6 +852,8 @@ Scope {
                                             return "CheatsheetTypingTest.qml";
                                         case "handyman":
                                             return "CheatsheetDevTools.qml";
+                                        case "calculate":
+                                            return "CheatsheetCalculator.qml";
                                         default:
                                             return "";
                                         }
