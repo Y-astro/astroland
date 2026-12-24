@@ -49,6 +49,7 @@ MouseArea {
     acceptedButtons: Qt.LeftButton
     onPressed: mouse => {
         forceFieldFocus();
+        lockContextMenu.close();
     }
     onPositionChanged: mouse => {
         forceFieldFocus();
@@ -79,6 +80,7 @@ MouseArea {
     property bool ctrlHeld: false
     Keys.onPressed: event => {
         root.context.resetClearTimer();
+        lockContextMenu.close();
         if (event.key === Qt.Key_Control) {
             root.ctrlHeld = true;
         }
@@ -246,6 +248,22 @@ MouseArea {
 
             Keys.onPressed: event => {
                 root.context.resetClearTimer();
+                lockContextMenu.close();
+            }
+
+            // Context menu on right-click
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+                cursorShape: Qt.IBeamCursor
+                onPressed: mouse => {
+                    if (!root.interactive)
+                        return;
+                    if (mouse.button === Qt.RightButton) {
+                        const globalPos = passwordBox.mapToItem(root, mouse.x, mouse.y);
+                        lockContextMenu.openAt(globalPos.x, globalPos.y);
+                    }
+                }
             }
             
             layer.enabled: true
@@ -560,6 +578,36 @@ MouseArea {
                 root.context.targetAction = guardedBtn.targetAction;
                 root.context.shouldReFocus();
             }
+        }
+    }
+
+    // Read-only lockscreen notifications
+    Loader {
+        id: lockNotificationsLoader
+        readonly property bool notifsOnTop: Config.options.lock.notifications.position.startsWith("top")
+        readonly property bool notifsOnLeft: Config.options.lock.notifications.position.endsWith("left")
+        readonly property real margin: 20
+        x: notifsOnLeft ? margin : parent.width - width - margin
+        y: notifsOnTop ? margin : parent.height - height - margin
+        active: Config.options.lock.notifications.enable
+        scale: root.toolbarScale
+        opacity: root.toolbarOpacity
+        visible: opacity > 0
+        sourceComponent: LockNotifications {
+            sampleList: root.sampleNotifications
+        }
+    }
+
+    LockContextMenu {
+        id: lockContextMenu
+        targetField: passwordBox
+        lockContext: root.context
+    }
+
+    Connections {
+        target: GlobalStates
+        function onScreenLockedChanged() {
+            lockContextMenu.close();
         }
     }
 

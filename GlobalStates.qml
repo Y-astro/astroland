@@ -82,6 +82,8 @@ Singleton {
     property bool screenLockContainsCharacters: false
     property bool screenUnlockFailed: false
     property bool editLockPreviewExplicit: false
+    property bool islandOwnsProgress: false
+
     property bool editLockPreview: editLockPreviewExplicit || (root.editMode && root.editModePage === "lockscreen")
     readonly property bool lockLookActive: root.screenLocked || root.editLockPreview
     property bool screenTranslatorOpen: false

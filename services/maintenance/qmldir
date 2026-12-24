@@ -1,0 +1,2 @@
+module qs.services.maintenance
+singleton QuickshellRebuild 1.0 QuickshellRebuild.qml

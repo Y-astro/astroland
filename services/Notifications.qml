@@ -299,6 +299,10 @@ Singleton {
         root.list = root.list.slice(0)
     }
 
+    function findTrackedNotification(notificationId: int): var {
+        return root.list.find(notif => notif && notif.notificationId === notificationId) ?? null;
+    }
+
     function publishInternalNotification(params) {
         if (!params) return -1;
         if (root.effectiveSilent) return -1;

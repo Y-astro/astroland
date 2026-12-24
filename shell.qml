@@ -7,6 +7,7 @@
 ////@ pragma Env QT_SCALE_FACTOR=1
 import "modules/common"
 import "services"
+import "services/maintenance"
 import "panelFamilies"
 import QtQuick
 import QtQuick.Window
@@ -71,6 +72,11 @@ ShellRoot {
                 PhoneAlarmService.enabled;
             if (Config.options?.calendar?.timetable?.notifications?.enable ?? false)
                 CalendarNotifier.enabled;
+            QuickshellRebuild.busy;
+            ClosedWindows.enabled;
+            WorkspaceHomes.homes;
+            SpaceSessions.sessions;
+            WorkspaceArranger.enabled;
         }
     }
 

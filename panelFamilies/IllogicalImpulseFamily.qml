@@ -16,6 +16,7 @@ import qs.modules.ii.onScreenKeyboard
 import qs.modules.ii.overview
 import qs.modules.ii.polkit
 import qs.modules.ii.settings
+import qs.modules.ii.tilingAssistant
 import qs.modules.ii.regionSelector
 import qs.modules.ii.screenCorners
 import qs.modules.ii.screenTranslator
@@ -103,5 +104,17 @@ Scope {
     PanelUrlLoader {
         extraCondition: Config.options.bar.showFrame
         panelUrl: Qt.resolvedUrl("../modules/ii/frame/ScreenFrame.qml")
+    }
+    PanelUrlLoader {
+        extraCondition: Config.options.tiling.enable
+        panelUrl: Qt.resolvedUrl("../modules/ii/tilingAssistant/TilingOverlay.qml")
+    }
+    PanelUrlLoader {
+        extraCondition: Config.options.tiling.enable
+        panelUrl: Qt.resolvedUrl("../modules/ii/tilingAssistant/LayoutHint.qml")
+    }
+    PanelUrlLoader {
+        extraCondition: Config.options.tiling.enable && Config.options.tiling.overlay.stackIndicator
+        panelUrl: Qt.resolvedUrl("../modules/ii/tilingAssistant/TilingStackBadges.qml")
     }
 }

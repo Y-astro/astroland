@@ -4105,6 +4105,15 @@ Singleton {
                     property bool autoCompact: false // Run the workspace compactor automatically when a gap appears
                     property string autoCompactCurrentGap: "onswitch" // Gap on the current workspace: "onswitch" | "immediate" | "never"
                     property int autoCompactDelay: 600 // ms of quiet before an automatic compaction fires
+                    property JsonObject arranger: JsonObject {
+                        property bool autoCloseGaps: false // Close a gap as soon as one appears
+                        property string currentGap: "onswitch" // Gap on the current workspace: "onswitch" | "immediate" | "never"
+                        property int delay: 600 // ms of quiet before an automatic close fires
+                    }
+                    // Home workspaces (services/WorkspaceHomes.qml): every window of a home's apps opens on
+                    // its workspace. Each item: { apps: [{ name, icon, windowClass }], slot: 1, screen: "",
+                    // modes: [modeId], enabled: true }.
+                    property list<var> homes: []
 
                     property bool monochromeIcons: true
                     property int shown: 10
@@ -5934,6 +5943,26 @@ Singleton {
                 property bool closeAfterSelection: true
                 property int changeInterval: 0 
                 property string sortMode: "custom"
+            }
+
+            property JsonObject health: JsonObject {
+                property JsonObject guard: JsonObject {
+                    // Hyprland notifications when the shell cannot start or crashes,
+                    // and a restart after a crash. Off: the guard just runs qs.
+                    property bool enable: true
+                    // A terminal on the rebuild script when a Qt update is why.
+                    property bool openTerminal: true
+                }
+            }
+
+            property JsonObject reopenClosedWindow: JsonObject {
+                property bool enable: true
+                // How many closed windows are remembered. Memory only, never written to disk.
+                property int depth: 10
+                // A window closed sooner than this after it opened (a splash screen, a prompt) is not remembered.
+                property int minLifetimeMs: 1500
+                // App classes whose closes are never remembered, matched case-insensitively.
+                property list<string> ignoredClasses: ["org.quickshell", "quickshell", "xdg-desktop-portal-gtk", "org.freedesktop.impl.portal.desktop.kde", "org.kde.polkit-kde-authentication-agent-1", "hyprpolkitagent", "hyprland-share-picker", "pinentry-qt", "gcr-prompter"]
             }
 
             property JsonObject windows: JsonObject {
